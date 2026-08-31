@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Signal — an emotion reader</title>
+<meta name="description" content="Type a sentence. A BiGRU model listens for six emotional signals and shows you what it hears." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,480;0,9..144,600;1,9..144,480&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="wash" id="wash" aria-hidden="true"></div>
+
+  <main class="stage">
+    <header class="masthead">
+      <p class="kicker">a small reading instrument</p>
+      <h1>Say something.<br />We'll read what's underneath.</h1>
+      <p class="lede">
+        Type a sentence or two. A model trained on six emotional signals —
+        sadness, joy, love, anger, fear, surprise — listens and shows you
+        what it hears.
+      </p>
+    </header>
+
+    <section class="input-panel">
+      <div class="note" id="note">
+        <span class="note-fold" aria-hidden="true"></span>
+        <textarea
+          id="text-input"
+          maxlength="2000"
+          rows="4"
+          placeholder="I finally finished the project and honestly I could cry…"
+        ></textarea>
+        <div class="note-foot">
+          <span class="char-count" id="char-count">0 / 2000</span>
+          <button id="submit-btn" class="read-btn" type="button">
+            <span class="btn-dot" aria-hidden="true"></span>
+            <span class="btn-label">Read the signal</span>
+          </button>
+        </div>
+      </div>
+      <p class="error-msg" id="error-msg" role="alert" hidden></p>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="result-top">
+        <div class="dominant">
+          <span class="dominant-glyph" id="dominant-glyph" aria-hidden="true">😊</span>
+          <div class="dominant-text">
+            <div class="dominant-label" id="dominant-label">Joy</div>
+            <div class="dominant-confidence"><span id="dominant-confidence">0</span>% confidence</div>
+          </div>
+        </div>
+        <p class="quoted-text" id="quoted-text"></p>
+      </div>
+
+      <div class="chart-wrap">
+        <svg id="hex-chart" viewBox="0 0 400 400" role="img" aria-label="Emotion reading, six axes"></svg>
+      </div>
+
+      <ul class="breakdown" id="breakdown"></ul>
+    </section>
+
+    <footer class="foot">
+      <span id="status-dot" class="status-dot" data-live="unknown"></span>
+      <span id="status-text">Checking the model…</span>
+    </footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

@@ -136,7 +136,7 @@ C. Predict Emotion Endpoint ('/predict')
 #A. Server UI at homepage ('/')
 @app.get('/',include_in_schema=False)
 def server_ui():
-    return FileResponse('static/index.html')
+    return FileResponse('static/files/index.html')
 
 #B. Health Check Endpoint ('/health')
 @app.get('/health', response_model=HealthResponse)
